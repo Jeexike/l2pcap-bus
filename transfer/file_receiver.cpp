@@ -78,7 +78,7 @@ bool send_ack_meta(NetLink& link,
     return link.send_frame(frame, err);
 }
 
-} // namespace
+}
 
 bool FileReceiver::receive_file(NetLink& link,
                                 const std::array<uint8_t, 6>& local_mac,

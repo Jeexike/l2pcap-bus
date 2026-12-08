@@ -5,13 +5,13 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-set(NPCAP_SDK_DIR "" CACHE PATH "C:/npcap-sdk-1.17/include")
+set(NPCAP_SDK_DIR "C:/npcap-sdk-1.17" CACHE PATH "Path to Npcap SDK root directory")
 
 add_library(l2p_proto STATIC
     common/l2p_proto.h
     common/l2p_proto.cpp
 )
-target_include_directories(l2p_proto PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/common)
+target_include_directories(l2p_proto PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_library(l2p_net STATIC
     net/net_link.h
@@ -53,3 +53,17 @@ else()
         target_link_libraries(l2p_net PUBLIC ${PCAP_LIBRARY})
     endif()
 endif()
+
+add_library(l2p_transfer STATIC
+    transfer/file_sender.h
+    transfer/file_sender.cpp
+    transfer/file_receiver.h
+    transfer/file_receiver.cpp
+)
+target_include_directories(l2p_transfer PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(l2p_transfer PUBLIC l2p_net l2p_proto)
+
+add_executable(test_transfer
+    tests/test_transfer.cpp
+)
+target_link_libraries(test_transfer PRIVATE l2p_transfer l2p_net l2p_proto)
