@@ -79,7 +79,7 @@ std::vector<uint8_t> make_frame(
 );
 
 // Разбор сырого Ethernet-кадра (true, если валидный)
-bool parse_fframe(
+bool parse_frame(
     const uint8_t* raw,
     size_t caplen,
     EthHeader& out_eth,
